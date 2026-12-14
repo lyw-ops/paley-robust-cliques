@@ -1,0 +1,700 @@
+% Standalone manuscript. Compile twice with pdfLaTeX.
+% The author line is intentionally open pending a decision on attribution.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[osf,largesc]{newpxtext}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+\usepackage{microtype}
+\usepackage[a4paper,hmargin=32mm,top=29mm,bottom=29mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{184B64}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={},pdftitle={Robust clique bounds and restricted isometry for Paley graphs of prime order},
+ pdfsubject={Working draft, 14 December 2026}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Near-cliques and spectral gaps}}
+\fancyhead[R]{\small\color{ink}\textsc{Working draft}\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{example}{Example}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\draftbyline}{} % Add author names here once confirmed.
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Robust clique bounds and restricted isometry\\[3pt]
+for Paley graphs of prime order\par}
+\ifx\draftbyline\empty\else\medskip{\large\draftbyline\par}\fi
+\medskip
+{\small\color{ink}\textsc{Working draft}\quad 14 December 2026}
+\end{center}
+\begin{abstract}
+Let \(p\equiv1\pmod 4\) be prime. We bound the number \(m\) of vertices in an induced
+subgraph of the Paley graph in terms of its missing edges. If \(m\sim\sqrt p\), at
+least \((2-\sqrt3)/4-o(1)\) of the possible edges are missing. At zero
+error the bound recovers the Hanson--Petridis clique inequality. The proof
+uses a Wronskian of auxiliary polynomials so that each missing neighbour
+costs at most one dimension at a vertex. Inversion about a vertex turns
+the resulting character sum bound into a bound on signed triangles. We
+deduce that every set of at most \(1.03\sqrt p\) columns of the Paley
+equiangular tight frame has squared singular values in
+\([0.015,1.985]\). The proof is uniform in \(p\) and uses no finite search.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How many edges must be missing from a set of \(\lfloor\sqrt p\rfloor\) vertices in a
+Paley graph? An upper bound on the clique number alone gives little
+information. For instance, deleting a perfect matching from a complete
+graph on \(2n\) vertices halves its clique number while removing only
+\(1/(2n-1)\) of its edges.
+
+Throughout, \(p\equiv1\pmod4\) is prime, \(d=(p-1)/2\), and \(\chi\)
+is the quadratic character of \(\F\), extended by \(\chi(0)=0\).
+In the Paley graph \(P_p\) two distinct vertices \(x,y\in\F\) are
+adjacent if \(\chi(x-y)=1\). For a nonempty \(A\subseteq\F\), write
+\[
+ m=|A|,\qquad E(A)=\#\{(x,y)\in A^2:\chi(x-y)=-1\},\qquad
+ \eps=\frac{E(A)}{m^2}.
+\]
+Each missing edge contributes twice to \(E(A)\). Thus the fraction of
+missing edges among distinct pairs is \(\eps m/(m-1)\) when \(m>1\).
+
+Hanson and Petridis \cite[Theorem~1.2]{HP} proved that a clique satisfies
+\(m(m-1)\le d\), by applying their sumset theorem to \(A+(-A)\).
+Our first result gives an explicit penalty for exceptions.
+
+\begin{thm}[Near-cliques]\label{thm:near}
+If \(m\le d+1\) and \(\eps\le1/2\), then
+\begin{equation}\label{eq:robust}
+ m(m-1)\ \le\ d+2\sqrt{E(A)\bigl(m^2-E(A)\bigr)}.
+\end{equation}
+\end{thm}
+
+For example, if \(m\sim\sqrt p\), division by \(m^2\) in
+\eqref{eq:robust} gives \(2\sqrt{\eps(1-\eps)}\ge1/2-o(1)\) whenever
+\(\eps\le1/2\). Consequently at least \(6.69\%\) of the possible edges
+are missing for all sufficiently large \(p\). Dilation by a nonsquare
+interchanges edges and nonedges, so the same lower bound holds for the
+edge density.
+
+\begin{cor}\label{cor:density}
+Fix \(0\le\eps_0<1/2\). Every nonempty \(A\subseteq\F\) with
+\(E(A)\le\eps_0m^2\) satisfies
+\begin{equation}\label{eq:leading}
+ m\le c(\eps_0)\sqrt p+O_{\eps_0}(1),\qquad
+ c(\eps_0)=\bigl(2-4\sqrt{\eps_0(1-\eps_0)}\bigr)^{-1/2}.
+\end{equation}
+In particular, \(c(0.05)<0.942\), and \(c(\eps_0)<1\) for \(\eps_0<(2-\sqrt3)/4\).
+\end{cor}
+\begin{proof}
+For \(m\le d+1\), solve the quadratic inequality
+\((1-2\sqrt{\eps_0(1-\eps_0)})m^2\le d+m\). Otherwise take a uniform
+\(b\)-subset \(B\) of \(A\) with \(b=d+1\). Then
+\[
+ \mathbb E\,\frac{E(B)}{b^2}
+ =\frac{b-1}{b}\frac{m}{m-1}\eps\le\eps_0.
+\]
+Some \(B\) would therefore have \(b=O_{\eps_0}(\sqrt p)\), which is
+impossible for large \(p\). The finitely many smaller primes can be
+absorbed in the error term.
+\end{proof}
+
+\subsection{From edge counts to arbitrary coefficients}
+Define the real symmetric matrix
+\[
+ T_{xy}=p^{-1/2}\chi(x-y)\quad(x,y\in\F),
+ \qquad T_A=(T_{xy})_{x,y\in A}.
+\]
+The full matrix has norm one (Section~\ref{sec:frame}). For \(m\ge1\)
+the row sum bound \(\norm{T_A}_{\op}\le(m-1)/\sqrt p\) loses its
+fixed gap at \(m\sim\sqrt p\). The next bound keeps a gap even
+slightly above this scale.
+
+\begin{thm}[Small principal submatrices]\label{thm:gap}
+For every \(A\subseteq\F\) with \(|A|\le1.03\sqrt p\),
+\begin{equation}\label{eq:gap}
+ \norm{T_A}_{\op}\le\frac{197}{200}.
+\end{equation}
+Equivalently, \(|\langle f,Tf\rangle|\le(197/200)\norm f_2^2\)
+for every complex vector supported on such an \(A\).
+\end{thm}
+
+Let \(\Phi\) be the unit-column Paley equiangular tight frame with
+\(p+1\) columns in \(\C^{(p+1)/2}\) defined in Section~\ref{sec:frame}.
+Write \(\Phi_J\) for a column submatrix and define its restricted
+isometry constant at order \(s\) by
+\[
+ \delta_s(\Phi)=\max_{1\le |J|\le s}\norm{\Phi_J^*\Phi_J-I}_{\op}.
+\]
+
+\begin{cor}[Paley frame]\label{cor:rip}
+For \(s=\lfloor1.03\sqrt p\rfloor\) one has
+\(\delta_s(\Phi)\le197/200\). Every nonempty set of at most \(s\)
+columns, including sets containing the extra coordinate column, has
+spectral condition number at most \(\sqrt{397/3}\).
+\end{cor}
+
+\subsection{Prior work and scope}
+Di Benedetto, Solymosi and White \cite[Theorem~1]{DSW} recovered the
+Hanson--Petridis bound by counting directions in a Cartesian product.
+Appendix~\ref{sec:directions} gives a second proof of
+\eqref{eq:robust} for \(m^2<p\) by counting collisions in those
+directions. Cochrane, Yip and Yoo \cite[Theorem~4.3 and
+Corollary~4.6]{CYY} refine the estimates near equality under the
+containment \(A-A\subseteq H\cup\{0\}\) for a multiplicative subgroup
+\(H\). Here a positive proportion of the ordered pairs may have
+differences outside the squares.
+
+For the Paley frame, Bandeira, Fickus, Mixon and Wong
+\cite[Lemma~22]{BFMW} prove \(\delta_s<1\) up to \(s=(p+1)/2\).
+The distance from one in that statement can depend on \(p\).
+Corollary~\ref{cor:rip} gives a numerical distance independent of \(p\)
+over a shorter range. Arian and Yilmaz \cite[Definition~1 and
+Theorem~2]{AY} obtain a multiplicative improvement over the row sum
+bound for the construction at \(p\equiv3\pmod4\), where the underlying
+sign matrix is skew-symmetric.
+
+The conditional results of Bandeira, Mixon and Moreira
+\cite[Theorem~2.3]{BMM} and Satake \cite[Theorem~10]{Satake} reach
+larger sparsity exponents under character sum hypotheses. Conjecture~29
+of \cite{Random} asks for uniformly bounded condition numbers at order
+\(p^{1/2+\eta}\) for some fixed \(\eta>0\). Our exponent is \(1/2\).
+The argument also leaves the localized Lov\'asz theta problem
+\cite[Conjecture~26]{Random} open.
+
+\paragraph{Proof strategy.}
+A single auxiliary polynomial can lose many zeros when even one
+neighbour is missing. We place the polynomials in a linear space and
+bound the rank of their Taylor coefficients at each vertex. A Wronskian
+turns the resulting local rank bounds into one degree count.
+To pass to arbitrary coefficients, we first invert the other vertices
+about a chosen vertex. The edge sum of this new set counts signed
+triangles through the chosen vertex. Summing over the vertices controls
+\(\tr T_A^3\), while \(\tr T_A^2\) limits how much the other eigenvalues
+can cancel the cube of one large eigenvalue.
+
+\section{A polynomial space for missing edges}\label{sec:poly}
+For \(x\in A\) put \(\delta_x=\#\{y\in A:\chi(x-y)=-1\}\).
+Thus \(\sum_x\delta_x=E(A)\). Write \(b_+=\max(b,0)\).
+
+\begin{prop}[Local degree bound]\label{prop:local}
+Suppose \(1\le m\le d+1\). For every integer \(1\le R\le m\), set
+\(\kappa=m-R\) and \(r_x=(R-\delta_x)_+\). Then
+\begin{equation}\label{eq:local}
+ \sum_{x\in A} r_x(\kappa-R+r_x)_+\le R(d-R+1).
+\end{equation}
+\end{prop}
+
+\begin{example}
+In \(\mathbb F_{17}\), the set \(A=\{0,1,2,3,4\}\) is missing just
+\(\{0,3\}\) and \(\{1,4\}\). With \(R=2\) and \(\kappa=3\),
+the four endpoints contribute \(2\) each. Vertex \(2\) contributes
+\(6\). The sum \(14\) equals \(2(8-1)\). For comparison, \(R=1\)
+detects only the vertex with no missing neighbour.
+\end{example}
+
+\subsection{The Wronskian count}
+For a polynomial space \(U\) of dimension \(R\) over \(\F\), let
+\(W_U=\det(P_j^{(i)})_{0\le i,j<R}\) for a basis \(P_0,\ldots,P_{R-1}\).
+A change of basis multiplies this polynomial by a nonzero constant.
+
+\begin{lem}\label{lem:wr}
+Suppose all polynomials in \(U\) have degree less than \(p\).
+For a basis of distinct degrees \(n_0<\cdots<n_{R-1}\),
+\begin{equation}\label{eq:deg}
+ W_U\ne0,\qquad \deg W_U=\sum_j n_j-\binom R2.
+\end{equation}
+If at least \(r\) independent elements of \(U\) vanish to order
+\(\kappa\) at \(x\), then
+\(\ord_x W_U\ge r(\kappa-R+r)_+\).
+\end{lem}
+\begin{proof}
+Eliminating leading terms gives a basis of distinct degrees.
+Up to the product of its leading coefficients, the coefficient at
+the degree in \eqref{eq:deg} is
+\(\det((n_j)_i)_{i,j}\), where \((n)_i=n(n-1)\cdots(n-i+1)\)
+and \((n)_0=1\). The falling factorials are monic of consecutive
+degrees, so this is \(\prod_{j<k}(n_k-n_j)\ne0\) in \(\F\).
+
+At \(x\), eliminate lowest powers of \(t-x\) instead. The new basis has
+distinct vanishing orders. The number of orders at least \(\kappa\)
+equals the dimension of the kernel of reduction modulo
+\((t-x)^\kappa\), since terms of distinct lowest degrees cannot cancel.
+Thus the largest \(r\) orders are at least
+\(\kappa,\ldots,\kappa+r-1\), and the other orders are at least
+\(0,\ldots,R-r-1\). Differentiation in each determinant term decreases
+the total order by at most \(\binom R2\). The resulting lower bound is
+\(\binom{R-r}2+r\kappa+\binom r2-\binom R2=r(\kappa-R+r)\).
+The order is also nonnegative.
+\end{proof}
+
+\subsection{One dimension per missing neighbour}
+\begin{proof}[Proof of Proposition~\ref{prop:local}]
+Let \(\omega(t)=\prod_{y\in A}(t-y)\) and \(N=d+\kappa\).
+Comparing leading coefficients in Lagrange interpolation gives
+\begin{equation}\label{eq:lagrange}
+ \sum_{y\in A}\frac{Q(y)}{\omega'(y)}=[t^{m-1}]Q(t)
+ \qquad(\deg Q\le m-1).
+\end{equation}
+For \(0\le j<R\) take
+\begin{equation}\label{eq:polys}
+ P_j(t)=\sum_{y\in A}\frac{y^j}{\omega'(y)}(t-y)^N
+             -\mathbf 1_{\{j=R-1\}}(-1)^\kappa.
+\end{equation}
+In the sum, the coefficient of \(t^{N-i}\) is
+\((-1)^i\binom Ni\sum_y y^{i+j}/\omega'(y)\).
+The first nonzero coefficient occurs at \(i=m-1-j\) by
+\eqref{eq:lagrange}, since \(m-1\le N\le p-1\).
+The constant subtracted from \(P_{R-1}\) leaves its degree \(d\)
+unchanged. Hence \(\deg P_j=d-R+1+j\).
+For their span \(U\), Lemma~\ref{lem:wr} gives
+\(\deg W_U=R(d-R+1)\).
+
+Fix \(x\in A\) and let \(B_x=\{y\in A:\chi(x-y)=-1\}\).
+We claim that
+\begin{equation}\label{eq:jets}
+ P_j(t)\equiv
+ 2\sum_{y\in B_x}\frac{y^j}{\omega'(y)}(t-y)^N
+ \pmod{(t-x)^\kappa}.
+\end{equation}
+For \(0\le i<\kappa\), the \(i\)-th derivative of a summand at \(x\)
+contains \((N)_i(x-y)^d(x-y)^{\kappa-i}\).
+Replace \((x-y)^d\) by \(1\). The diagonal term still vanishes, and
+\eqref{eq:lagrange} applies to \(y^j(x-y)^{\kappa-i}\), of degree
+at most \(m-1\). Equality of degrees occurs only at \(j=R-1,i=0\),
+where the coefficient \((-1)^\kappa\) cancels the subtracted constant.
+The error at \(y\in B_x\) is twice the original term, because
+\((x-y)^d=-1\). This proves \eqref{eq:jets} by Taylor expansion,
+as \(i!\) is invertible. For \(\kappa=0\) the congruence is vacuous.
+
+The right side of \eqref{eq:jets} belongs to the span of the same
+\(\delta_x\) polynomials for every \(j\). The kernel of reduction
+therefore has dimension at least \(r_x\). Apply Lemma~\ref{lem:wr}
+and sum the orders of the distinct roots of \(W_U\).
+\end{proof}
+
+\subsection{Choosing the dimension}
+\begin{proof}[Proof of Theorem~\ref{thm:near}]
+Put \(\gamma=\sqrt{\eps(1-\eps)}\) and
+\(R=\max(1,\lceil\gamma m\rceil)\). As \(\eps\le1/2\), we have
+\(R\ge\gamma m\ge\eps m\). The mean of the \(r_x\) is at least
+\(R-\eps m\). On \(z\ge0\), the function
+\(z(\kappa-R+z)_+=\max(0,z^2+(\kappa-R)z)\) is convex and
+nondecreasing. Jensen's inequality and \eqref{eq:local} imply
+\begin{equation}\label{eq:jensen}
+ \frac mR(R-\eps m)(m-R-\eps m)\le d-R+1.
+\end{equation}
+Here we have dropped the positive part on the left. The exact identity
+\begin{equation}\label{eq:rounding}
+ \frac mR(R-\eps m)(m-R-\eps m)
+ = m^2(1-2\gamma)-\frac mR(R-\gamma m)^2
+\end{equation}
+explains the choice of \(R\). Rounding costs at most \(m/R\),
+including at \(\eps=0\). Thus \(m^2(1-2\gamma)\le d+m\), which
+rearranges to \eqref{eq:robust}.
+\end{proof}
+
+\section{Signed triangles and the spectral bound}\label{sec:trace}
+
+The edge count controls the quadratic form on indicator vectors.
+To reach every eigenvector we apply that count to several different
+sets, each obtained by removing one point and inverting about it.
+Keeping track of this one missing point will absorb the lower-order
+term in \eqref{eq:robust}.
+
+\begin{lem}\label{lem:sum}
+Let \(1\le C\le\sqrt{3/2}\) and \(V\subseteq\F\) have size \(m\)
+with \(m+1\le C\sqrt p\). Then
+\begin{equation}\label{eq:sum}
+ \left|\sum_{x,y\in V}\chi(x-y)\right|\le p\sqrt{C^2-1/4}.
+\end{equation}
+\end{lem}
+\begin{proof}
+We may take \(m\ge1\). Since \(p\ge5\), the hypothesis gives
+\(m\le d+1\). Multiply \(V\) by a nonsquare if necessary so that
+\(S=\sum_{x,y\in V}\chi(x-y)\ge0\). Then
+\(S=m(m-1)-2E(V)\), so \(E(V)/m^2\le1/2\). Squaring the positive
+part of \eqref{eq:robust} after subtracting \(d\) gives
+\begin{equation}\label{eq:circle}
+ (S+m)^2+(m^2-m-d)_+^2\le m^4,
+\end{equation}
+because \(S+m=m^2-2E(V)\).
+
+Set \(D=p/2+m\). If \(m^2\le D\), add \(2m^2\le p+2m\) to
+\(m^2+2m\le C^2p\). Then
+\(S\le m^2\le (1+C^2)p/3\le 5p/6<p\sqrt{C^2-1/4}\).
+If \(m^2>D\), then \(m^2-m-d\ge m^2-D>0\), so \eqref{eq:circle} yields
+\begin{align*}
+ S^2 &\le D(2m^2-D)\\
+     &= p m^2-\tfrac14p^2+2m^3-pm-m^2\\
+     &\le (C^2-\tfrac14)p^2+(2C^2-3)pm-m^2
+      \le (C^2-\tfrac14)p^2 .
+\end{align*}
+The third line uses \(m^2\le C^2p-2m\) in \(pm^2\) and
+\(m^2\le C^2p\) in \(2m^3\). This proves \eqref{eq:sum}.
+\end{proof}
+
+\begin{prop}[Trace criterion]\label{prop:trace}
+Suppose \(1\le C\le\sqrt{3/2}\), \(0<\alpha<1\), and
+\begin{equation}\label{eq:test}
+ \alpha^3-(C^2-\alpha^2)^{3/2}> C\sqrt{C^2-1/4}.
+\end{equation}
+Then \(\norm{T_A}_{\op}<\alpha\) whenever \(|A|\le C\sqrt p\).
+\end{prop}
+\begin{proof}
+Write \(v=|A|\) and suppose \(v\ge2\), the other cases being immediate.
+For \(a\in A\) form
+\(V_a=\{(x-a)^{-1}:x\in A\setminus\{a\}\}\).
+Inversion is injective and, since \(\chi(-1)=1\),
+\begin{equation}\label{eq:invert}
+ \chi\bigl((x-a)^{-1}-(y-a)^{-1}\bigr)
+ =\chi\bigl((a-x)(x-y)(y-a)\bigr).
+\end{equation}
+The right side multiplies the signs on the three pairs of the triple
+\(a,x,y\). Triples with repeated entries contribute zero.
+As \(|V_a|+1=v\), Lemma~\ref{lem:sum} gives
+\begin{align}
+ |\tr T_A^3|
+ &=p^{-3/2}\left|\sum_{a\in A}\sum_{z,w\in V_a}\chi(z-w)\right|
+ \le \frac{v}{\sqrt p}\sqrt{C^2-1/4}
+ \le C\sqrt{C^2-1/4}.\label{eq:third}
+\end{align}
+
+On the other hand, \(b=\tr T_A^2=v(v-1)/p\le C^2\).
+Choose an eigenvalue of largest absolute value \(u\).
+The remaining eigenvalues have squared sum \(b-u^2\), so the sum
+of their absolute cubes is at most \((b-u^2)^{3/2}\).
+If \(u\ge\alpha\), the reverse triangle inequality gives
+\[
+ |\tr T_A^3|\ge u^3-(b-u^2)^{3/2}
+ \ge\alpha^3-(C^2-\alpha^2)^{3/2}.
+\]
+This contradicts \eqref{eq:third} for either sign of the chosen
+eigenvalue.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Take \(C=103/100\) and \(\alpha=197/200\).
+The exact decimal inequalities we need are
+\[
+ \begin{aligned}
+ C^2(C^2-1/4)&=0.86028381<0.928^2,\\
+ C^2-\alpha^2&=0.090675<0.302^2,\\
+ \alpha^3-0.302^3&=0.928128017>0.928 .
+ \end{aligned}
+\]
+These give \eqref{eq:test}. The quadratic form statement follows
+from the spectral theorem.
+\end{proof}
+
+\section{The full Paley frame}\label{sec:frame}
+
+Put \(Q=\{x^2:x\in\F^\times\}\), \(e_p(t)=\exp(2\pi i t/p)\).
+Use row indices \(\{0\}\cup Q\) and column indices
+\(\F\cup\{\infty\}\). The Paley frame \cite{BFMW,BMM} is
+\begin{equation}\label{eq:frame}
+ \Phi_{0x}=p^{-1/2},\qquad \Phi_{rx}=(2/p)^{1/2}e_p(rx)
+ \quad(r\in Q,\ x\in\F),\qquad \Phi_{\cdot,\infty}=e_0,
+\end{equation}
+where \(e_0\) is the unit coordinate vector at row zero.
+Every column has norm one. Orthogonality of additive characters
+gives \(\Phi\Phi^*=2I\). We give the Gram matrix argument explicitly
+to account for subsets containing \(\infty\).
+
+\begin{proof}[Proof of Corollary~\ref{cor:rip}]
+Write \(G=\sum_{t\in\F}\chi(t)e_p(t)\). Since \(\chi(-1)=1\),
+\(G\) is real, and substituting \(x=uy\) in the product with its
+conjugate gives
+\[
+ |G|^2=\sum_{u\in\F}\chi(u)\sum_{y\ne0} e_p((u-1)y)=p.
+\]
+Thus \(\sigma=G/\sqrt p\in\{-1,1\}\). For distinct finite indices
+\(x,y\), the inner product of columns is
+\[
+ \frac1p\left(1+2\sum_{r\in Q}e_p(r(y-x))\right)
+ =\frac1p\sum_{t\in\F}\chi(t)e_p(t(y-x))
+ =\frac{\sigma}{\sqrt p}\chi(x-y).
+\]
+The extra column has inner product \(1/\sqrt p\) with each finite column.
+For \(J\subseteq\F\), the Gram deviation is therefore \(\sigma T_J\).
+Since \(\Phi\Phi^*=2I\), we have \((\Phi^*\Phi-I)^2=I\). Its finite block
+gives \(T^2=I-\mathbf 1\mathbf 1^*/p\), so \(\norm T_{\op}=1\).
+
+Suppose \(\infty\in J\). Choose \(a\in\F\setminus J\), possible since
+\(|J|\le1.03\sqrt p<p\). Map the indices injectively to \(\F\) by
+\[
+ h(\infty)=0,\qquad h(x)=(x-a)^{-1}\quad(x\in J\cap\F).
+\]
+Set \(b_\infty=\sigma\), \(b_x=\chi(x-a)\) for finite \(x\), and
+\(B=\diag(b_j)_{j\in J}\). Ordering \(h(J)\) by the map \(h\),
+we have
+\begin{equation}\label{eq:switch}
+ \Phi_J^*\Phi_J-I=\sigma B T_{h(J)} B.
+\end{equation}
+For finite indices this follows from \eqref{eq:invert}. For the pair
+\(\infty,x\) the sign on the right is
+\(\sigma b_\infty b_x\chi(-h(x))=1\), as required.
+Conjugation by \(B\) preserves the norm, so Theorem~\ref{thm:gap}
+bounds the deviation in both cases. The eigenvalues of the Gram
+matrix lie in \([3/200,397/200]\), giving the stated bound on the
+ratio of largest to smallest singular value.
+\end{proof}
+
+\section{Equal magnitudes with real signs}\label{sec:signed}
+If all nonzero coefficients are real signs, the polynomial method
+alone gives a gap at every fixed multiple of \(\sqrt p\).
+The size of this gap depends on the multiple.
+
+\begin{thm}\label{thm:flat}
+Suppose \(p\ge17\) and \(K\ge1/\sqrt2\). If \(f:\F\to\{-1,0,1\}\)
+satisfies \(|\supp f|\le\min(K\sqrt p,d+1)\), then
+\begin{equation}\label{eq:flat}
+ |\langle f,Tf\rangle|
+ \le\left(1-\frac{1}{4K^2}+\frac{7K}{\sqrt p}\right)^{1/2}
+ \norm f_2^2 .
+\end{equation}
+In particular, at \(K=1\) the limiting upper bound for the absolute
+Rayleigh quotient is \(\sqrt3/2\).
+\end{thm}
+
+\begin{proof}
+Write \(A=\supp f\), \(m=|A|\) and \(s_x=f(x)\) on \(A\).
+We can suppose \(m\ge2\). By dilating the support and transporting
+the signs we may assume
+\[
+ S=\sqrt p\langle f,Tf\rangle
+   =\sum_{x,y\in A}s_xs_y\chi(x-y)\ge0.
+\]
+Call \(y\ne x\) exceptional at \(x\) if \(\chi(x-y)\ne s_xs_y\),
+let \(\delta_x\) count these exceptions and put
+\(\eps=\sum_x\delta_x/m^2\). Then \(S=m(m-1)-2\eps m^2\)
+and \(\eps\le1/2\).
+
+\smallskip\noindent\emph{The signed polynomial space.}
+For \(1\le R\le m-1\), take \(\kappa=m-1-R\), \(N=d+\kappa\) and
+\[
+ P_j(t)=\sum_{y\in A}\frac{s_y y^j}{\omega'(y)}(t-y)^N
+ \qquad(0\le j<R).
+\]
+Lowering \(\kappa\) by one avoids a constant correction depending
+on \(s_x\). To see independence, the coefficients in degrees
+\(N,N-1,\ldots,N-m+1\) of the powers \((t-y)^N\) form a
+Vandermonde matrix times invertible diagonal factors, since
+\(m-1\le N<p\). The coefficient vectors
+\((s_y y^j/\omega'(y))_{y\in A}\) are independent as well.
+A basis of distinct degrees has degrees at most \(N-R+1,\ldots,N\),
+respectively, so Lemma~\ref{lem:wr} gives
+\(\deg W_U\le R(N-R+1)=R(d+m-2R)\).
+
+In a derivative of order \(i<\kappa\) at \(x\), replace
+\((x-y)^d\) by \(s_xs_y\). The resulting sum vanishes by
+\eqref{eq:lagrange}, since the two factors \(s_y\) cancel and
+\(j+\kappa-i\le m-2\). Each exception again contributes twice
+its original summand modulo \((t-x)^\kappa\). Thus, with
+\(r_x=(R-\delta_x)_+\), Lemma~\ref{lem:wr} gives
+\[
+ \sum_{x\in A} r_x(\kappa-R+r_x)_+\le R(d+m-2R).
+\]
+
+\smallskip\noindent\emph{Optimizing and normalizing.}
+Take \(R=\max(1,\lceil\gamma m\rceil)\), where
+\(\gamma=\sqrt{\eps(1-\eps)}\). This is at most \(m-1\).
+The same convexity argument now yields
+\[
+ \frac mR(R-\eps m)(m-1-R-\eps m)\le d+m-2R .
+\]
+Adding \(m(R-\eps m)/R\le m\) and using \eqref{eq:rounding}
+gives \(m^2(1-2\gamma)\le D:=d+3m\).
+As in \eqref{eq:circle}, \((S+m)^2+(m^2-D)_+^2\le m^4\).
+
+If \(D\le m^2\), divide by \(m^2p\) to obtain
+\[
+ \frac{S^2}{m^2p}
+ \le\frac{2D}{p}-\frac{D^2}{m^2p}
+ \le 1+\frac{6K}{\sqrt p}-\frac{1-2/p}{4K^2}
+ \le 1-\frac1{4K^2}+\frac{7K}{\sqrt p}.
+\]
+The last inequality uses \(2K^3\sqrt p\ge1\). If \(D>m^2\),
+use \(S\le m(m-1)\) to bound the left side by
+\(D/p\le1/2+3K/\sqrt p\), which suffices since \(K\ge1/\sqrt2\).
+Finally \(\norm f_2^2=m\).
+\end{proof}
+
+\paragraph{Why prime order matters.}
+Over a field of order \(q=r^2\) with \(r\) odd, every nonzero element
+of the subfield of order \(r\) is a square. The subfield is a clique,
+and its indicator has Rayleigh quotient \(1-1/r\) for the analogous
+normalized matrix. In Section~\ref{sec:poly}, the inequality \(N<p\)
+keeps both the interpolation coefficients and the Wronskian under
+control in the characteristic of the field.
+
+\paragraph{A remaining question.}
+Does every fixed \(K>1.03\) admit a constant \(c_K>0\) such that
+\(\norm{T_A}_{\op}\le1-c_K\) for all sufficiently large eligible
+primes and all \(|A|\le K\sqrt p\)? Theorem~\ref{thm:flat}
+controls one class of vectors for every such \(K\).
+The third trace in Proposition~\ref{prop:trace} can no longer
+exclude a large eigenvalue once a second eigenvalue of opposite sign
+can cancel its cube.
+
+\appendix
+\section{A second count using directions}\label{sec:directions}
+For \(m^2<p\) we give an independent route to
+Theorem~\ref{thm:near}. Its extra information is a bound on how often
+a projection of \(V\times V\) can have few collisions. The case
+\(k=0\) of \eqref{eq:directions} recovers the direction count
+of Di Benedetto, Solymosi and White \cite{DSW} for a Cartesian square,
+with the vertical direction counted separately.
+
+\begin{prop}\label{prop:directions}
+Let \(V\subseteq\F\), \(m=|V|\ge2\), \(m^2<p\),
+\(L=m(m-1)\), and \(j(u)=m^2-|V-uV|\). For every integer \(k\ge0\)
+with \(2k<L\),
+\begin{equation}\label{eq:directions}
+ \sum_{u\in\F}(k+1-j(u))_+\le(k+1)(p-L+k-1).
+\end{equation}
+\end{prop}
+\begin{proof}
+For \(0\le i\le k\), let \(E_i(X,Y)\) be the remainder of
+\((X^p-X)X^i\) upon division in \(X\) by the monic polynomial
+\[
+ H(X,Y)=\prod_{a,b\in V}(X-a+Yb).
+\]
+Form a matrix whose column \(i\) consists of the coefficients
+\([X^\ell]E_i\) for \(L-k+1\le\ell\le m^2-1\).
+
+We first prove independence of the columns at \(Y=0\).
+A dependence gives a nonzero \(D(X)\) of degree at most \(k\)
+such that the remainder \(E\) of \((X^p-X)D\) modulo \(H(X,0)\)
+has degree at most \(L-k\). For each \(a\in V\),
+\(E\equiv(a-X)D\bmod (X-a)^m\) since \(X^p-a=(X-a)^p\).
+Therefore \(E'D-ED'+D^2\) is divisible by
+\(\prod_{a\in V}(X-a)^{m-1}\). Its degree is less than \(L\),
+so it is zero. Hence \(((E+XD)/D)'=0\).
+Unless the quotient is zero, its reduced numerator and denominator each divide their own
+derivative. Their degrees are below \(p\), so the quotient is a
+constant \(c\in\F\). It follows that \((X-a)^m\mid D\) for every
+\(a\in V\setminus\{c\}\), forcing \(\deg D\ge L\), a contradiction.
+
+Choose a square minor \(M(Y)\) of size \(k+1\) nonzero at zero.
+Monic division preserves the total degree bound \(p+i\), since
+\(H\) has total degree \(m^2\) and is monic in \(X\) of that degree.
+Consequently \(\deg_Y[X^\ell]E_i\le p+i-\ell\).
+The row indices are distinct and start at or above \(L-k+1\).
+Summing the bounds in any determinant term gives
+\[
+ \deg M\le \sum_{i=0}^k(p+i)-\sum_{i=0}^k(L-k+1+i)
+          =(k+1)(p-L+k-1).
+\]
+At \(Y=u\) all remainders vanish on \(V-uV\). Polynomials of
+degree below \(m^2\) with these zeros form a space of dimension
+\(j(u)\). The specialized matrix thus has rank at most \(j(u)\).
+Invertible constant column operations make at least
+\((k+1-j(u))_+\) columns of the minor vanish at \(u\).
+Each contributes a factor \(Y-u\), proving \eqref{eq:directions}.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:near} when \(m^2<p\)]
+The case \(m=1\) is immediate. Write \(B=E(V)\). For a nonsquare slope \(u\), a fibre of size \(s\ge1\)
+of \((x,y)\mapsto x-uy\) contributes \(s(s-1)\ge2(s-1)\)
+ordered collisions. Over all nonsquare slopes their number is
+\(2B(L-B)\), since \(u=(x-x')/(y-y')\) is a nonsquare exactly
+when the two nonzero differences have opposite signs. Thus
+\[
+ B(L-B)\ge\sum_{\chi(u)=-1}\min(j(u),k+1)
+ \ge (k+1)(L-d-k)
+\]
+by Proposition~\ref{prop:directions}. If \(L\le d\) the claim is
+immediate. Otherwise take \(k=\lfloor(L-d)/2\rfloor\), so \(2k<L\).
+The right side is at least \((L-d)^2/4\). Since \(L\le m^2\),
+we obtain \(L-d\le 2\sqrt{B(m^2-B)}\).
+\end{proof}
+
+\section*{Provenance and review status}
+\small
+The polynomial constructions, the inversion argument and the trace
+method were developed by AI agents in the Paley project
+\cite{Project}. The earlier account gives \(d+2m\) as the bound
+for \(m^2(1-2\gamma)\) and a spectral bound of \(199/200\), using
+a finite check for small primes. This draft retains the rounding
+term in \eqref{eq:rounding} and uses the loss of one point in
+Lemma~\ref{lem:sum} to obtain \(d+m\) and \(197/200\) analytically.
+The earlier AI reviews do not cover these revisions or the full-frame
+deduction in Section~\ref{sec:frame}. An AI system prepared this manuscript. The proofs, literature
+comparisons and authorship await human review.
+
+\smallskip\noindent
+Theorem and lemma numbers in citations refer to the linked arXiv versions.
+\begin{thebibliography}{BDLNR}
+\setlength{\itemsep}{3pt}
+\bibitem[AY]{AY}
+A. Arian and O. Yilmaz,
+\emph{RIP constants for deterministic compressed sensing matrices---beyond Gershgorin},
+\arx{1911.07428v1} (2019).
+
+\bibitem[BDLNR]{Random}
+A. S. Bandeira, D. Dmitriev, K. Lucca, P. Nizi\'c-Nikolac and A. R\"odder,
+\emph{Randomstrasse101: Open problems of 2025},
+\arx{2603.29571v1} (2026), Entry 12.
+
+\bibitem[BFMW]{BFMW}
+A. S. Bandeira, M. Fickus, D. G. Mixon and P. Wong,
+\emph{The road to deterministic matrices with the restricted isometry property},
+\href{https://doi.org/10.1007/s00041-013-9293-2}{J. Fourier Anal. Appl. \textbf{19} (2013), 1123--1149}.
+\arx{1202.1234v2}.
+
+\bibitem[BMM]{BMM}
+A. S. Bandeira, D. G. Mixon and J. Moreira,
+\emph{A conditional construction of restricted isometries},
+\href{https://doi.org/10.1093/imrn/rnv385}{Int. Math. Res. Not. IMRN \textbf{2017} (2017), 372--381}.
+\arx{1410.6457v1}.
+
+\bibitem[CYY]{CYY}
+A. Cochrane, C. H. Yip and S. Yoo,
+\emph{Additive decompositions of multiplicative subgroups via differential identities},
+\arx{2608.02568v3} (2026).
+
+\bibitem[DSW]{DSW}
+D. Di Benedetto, J. Solymosi and E. P. White,
+\emph{On the directions determined by a Cartesian product in an affine Galois plane},
+\href{https://doi.org/10.1007/s00493-020-4516-z}{Combinatorica \textbf{41} (2021), 755--763}. \arx{2001.06994v2}.
+
+\bibitem[HP]{HP}
+B. Hanson and G. Petridis,
+\emph{Refined estimates concerning sumsets contained in the roots of unity},
+\href{https://doi.org/10.1112/plms.12322}{Proc. Lond. Math. Soc. (3) \textbf{122} (2021), 353--358}.
+\arx{1905.09134v3}.
+
+\bibitem[P]{Project}
+Paley graph 1-localization project,
+\emph{Near-cliques and spectral gaps}, 12 December 2026.
+\href{https://github.com/lyw-ops/Paleygraph1/blob/faba4b35e6d7d0bd83031784578d98b7cb7275f9/site/near-cliques.md}{Source at revision \texttt{faba4b3}}.
+
+\bibitem[S]{Satake}
+S. Satake,
+\emph{On the restricted isometry property of the Paley matrix},
+\href{https://doi.org/10.1016/j.laa.2021.08.018}{Linear Algebra Appl. \textbf{631} (2021), 35--47}. \arx{2011.02907v2}.
+\end{thebibliography}
+\end{document}
