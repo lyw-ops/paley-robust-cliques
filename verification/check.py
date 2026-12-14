@@ -68,10 +68,10 @@ def directions(p):
     print(f"p={p}: {tests} direction tests passed.")
 
 
-def signed_flat(p):
+def signed_flat(p, max_size):
     chi, d = signs(p), (p-1)//2
-    tested = 0
-    for m in range(2, d+2):
+    tested = local = 0
+    for m in range(2, min(max_size, d+1)+1):
         # Translation, then simultaneous sign reversal, preserves all disagreements.
         for tail in combinations(range(1, p), m-1):
             pts = (0,) + tail
@@ -84,11 +84,19 @@ def signed_flat(p):
                     i = (n & -n).bit_length()
                     val -= 4*s[i]*sum(a*b for a, b in zip(s, edges[i]))
                     s[i] *= -1
+                # Count signed disagreements directly, before changing orientation.
+                bad = [sum(x*y*z == -1 for y, z in zip(s, row))
+                       for x, row in zip(s, edges)]
+                check(val == m*(m-1)-2*sum(bad), "sign update", p, pts, s)
+                for r in range(1, m):
+                    lhs = sum(max(0, r-b)*max(0, m-1-r-b) for b in bad)
+                    check(lhs <= r*(d+m-2*r), "signed local degree", p, pts, s, r)
+                    local += 1
                 # A nonsquare dilation chooses the nonnegative orientation.
                 err = (m*(m-1)-abs(val))//2
                 check(max(0, m*m-d-3*m)**2 <= 4*err*(m*m-err), "signed", p, pts, s)
                 tested += 1
-    print(f"p={p}: {tested} signed examples passed after symmetry reduction.")
+    print(f"p={p}: {tested} signed examples and {local} local inequalities passed.")
 
 
 @lru_cache(maxsize=None)
@@ -141,6 +149,7 @@ if __name__ == "__main__":
     for prime in (5, 13, 17):
         counts(prime)
         directions(prime)
-    signed_flat(13)
+    signed_flat(13, 7)
+    signed_flat(17, 5)
     for prime in (5, 13, 17, 29):
         frame(prime)

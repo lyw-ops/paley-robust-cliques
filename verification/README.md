@@ -7,7 +7,7 @@ Run `make check` from the root with Python 3.10 or later. The tests are determin
 | Trace criterion | Exact fractions | Both the printed decimal comparisons and an independent elimination of the square roots. Also checks the squared condition number 397/3. |
 | Local degree | Every nonempty set of size at most (p+1)/2 at p = 5, 13, 17 | Every admissible dimension in Proposition 5. The near-clique test includes exactly the eligible sets in Theorem 1. |
 | Direction counts | All sets with at least two elements and size squared below p at the same three primes | All admissible integers k in the appendix. |
-| Real signs | p = 13, sizes 2 to 7, after translating a vertex to zero and fixing its sign | The signed missing-pair inequality, with nonsquare dilation used when the signed sum is negative. |
+| Real signs | p = 13 for sizes 2 to 7 and p = 17 for sizes 2 to 5, after translating a vertex to zero and fixing its sign | The signed local degree inequality for every admissible dimension and the signed missing-pair inequality in the nonnegative orientation. |
 | Frame | p = 5, 13, 17, 29 | Every missing point in the inversion formula, both possible Gauss signs, and all column subsets of the maximum allowed size in the full frame. |
 
 The frame calculation builds the integer sign matrix M of the Gram deviation, including the extra column. Sylvester's criterion applied to the integer matrix
