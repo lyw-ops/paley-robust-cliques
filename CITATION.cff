@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "These details identify a private working draft and its verification code. The manuscript is under review."
+title: "Robust clique bounds and restricted isometry for Paley graphs of prime order"
+authors:
+  - family-names: Lyu
+    given-names: Yuwei
+version: "0.1.0-rc.1"
+repository-code: "https://github.com/lyw-ops/paley-robust-cliques"
+keywords:
+  - Paley graphs
+  - restricted isometry
+  - Wronskians
+  - quadratic characters
+  - finite fields

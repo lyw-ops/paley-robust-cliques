@@ -1,5 +1,4 @@
-% Standalone manuscript. Compile twice with pdfLaTeX.
-% The author line is intentionally open pending a decision on attribution.
+% Run make pdf at repository root, or latexmk -pdf main.tex here.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[osf,largesc]{newpxtext}
@@ -10,7 +9,7 @@
 \usepackage{fancyhdr,xcolor}
 \definecolor{ink}{HTML}{184B64}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
- pdfauthor={},pdftitle={Robust clique bounds and restricted isometry for Paley graphs of prime order},
+ pdfauthor={Yuwei Lyu},pdftitle={Robust clique bounds and restricted isometry for Paley graphs of prime order},
  pdfsubject={Working draft, 14 December 2026}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
@@ -35,17 +34,18 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\op}{\mathrm{op}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{Journal version}}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\ord}{ord}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\diag}{diag}
-\newcommand{\draftbyline}{} % Add author names here once confirmed.
+\newcommand{\draftbyline}{Yuwei Lyu}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\Large\bfseries Robust clique bounds and restricted isometry\\[3pt]
 for Paley graphs of prime order\par}
-\ifx\draftbyline\empty\else\medskip{\large\draftbyline\par}\fi
+\smallskip{\large\draftbyline\par}
 \medskip
 {\small\color{ink}\textsc{Working draft}\quad 14 December 2026}
 \end{center}
@@ -642,59 +642,12 @@ a finite check for small primes. This draft retains the rounding
 term in \eqref{eq:rounding} and uses the loss of one point in
 Lemma~\ref{lem:sum} to obtain \(d+m\) and \(197/200\) analytically.
 The earlier AI reviews do not cover these revisions or the full-frame
-deduction in Section~\ref{sec:frame}. An AI system prepared this manuscript. The proofs, literature
-comparisons and authorship await human review.
+deduction in Section~\ref{sec:frame}. AI systems drafted the manuscript and supplied the
+revised arguments. The proofs and literature comparisons await
+human review.
 
 \smallskip\noindent
 Theorem and lemma numbers in citations refer to the linked arXiv versions.
-\begin{thebibliography}{BDLNR}
-\setlength{\itemsep}{3pt}
-\bibitem[AY]{AY}
-A. Arian and O. Yilmaz,
-\emph{RIP constants for deterministic compressed sensing matrices---beyond Gershgorin},
-\arx{1911.07428v1} (2019).
-
-\bibitem[BDLNR]{Random}
-A. S. Bandeira, D. Dmitriev, K. Lucca, P. Nizi\'c-Nikolac and A. R\"odder,
-\emph{Randomstrasse101: Open problems of 2025},
-\arx{2603.29571v1} (2026), Entry 12.
-
-\bibitem[BFMW]{BFMW}
-A. S. Bandeira, M. Fickus, D. G. Mixon and P. Wong,
-\emph{The road to deterministic matrices with the restricted isometry property},
-\href{https://doi.org/10.1007/s00041-013-9293-2}{J. Fourier Anal. Appl. \textbf{19} (2013), 1123--1149}.
-\arx{1202.1234v2}.
-
-\bibitem[BMM]{BMM}
-A. S. Bandeira, D. G. Mixon and J. Moreira,
-\emph{A conditional construction of restricted isometries},
-\href{https://doi.org/10.1093/imrn/rnv385}{Int. Math. Res. Not. IMRN \textbf{2017} (2017), 372--381}.
-\arx{1410.6457v1}.
-
-\bibitem[CYY]{CYY}
-A. Cochrane, C. H. Yip and S. Yoo,
-\emph{Additive decompositions of multiplicative subgroups via differential identities},
-\arx{2608.02568v3} (2026).
-
-\bibitem[DSW]{DSW}
-D. Di Benedetto, J. Solymosi and E. P. White,
-\emph{On the directions determined by a Cartesian product in an affine Galois plane},
-\href{https://doi.org/10.1007/s00493-020-4516-z}{Combinatorica \textbf{41} (2021), 755--763}. \arx{2001.06994v2}.
-
-\bibitem[HP]{HP}
-B. Hanson and G. Petridis,
-\emph{Refined estimates concerning sumsets contained in the roots of unity},
-\href{https://doi.org/10.1112/plms.12322}{Proc. Lond. Math. Soc. (3) \textbf{122} (2021), 353--358}.
-\arx{1905.09134v3}.
-
-\bibitem[P]{Project}
-Paley graph 1-localization project,
-\emph{Near-cliques and spectral gaps}, 12 December 2026.
-\href{https://github.com/lyw-ops/Paleygraph1/blob/faba4b35e6d7d0bd83031784578d98b7cb7275f9/site/near-cliques.md}{Source at revision \texttt{faba4b3}}.
-
-\bibitem[S]{Satake}
-S. Satake,
-\emph{On the restricted isometry property of the Paley matrix},
-\href{https://doi.org/10.1016/j.laa.2021.08.018}{Linear Algebra Appl. \textbf{631} (2021), 35--47}. \arx{2011.02907v2}.
-\end{thebibliography}
+\bibliographystyle{abbrv}
+\bibliography{references}
 \end{document}
