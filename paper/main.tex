@@ -311,18 +311,19 @@ Here we have dropped the positive part on the left. The exact identity
  \frac mR(R-\eps m)(m-R-\eps m)
  = m^2(1-2\gamma)-\frac mR(R-\gamma m)^2
 \end{equation}
-explains the choice of \(R\). Rounding costs at most \(m/R\),
-including at \(\eps=0\). Thus \(m^2(1-2\gamma)\le d+m\), which
-rearranges to \eqref{eq:robust}.
+explains the choice of \(R\). Since \(0\le R-\gamma m\le1\), we obtain
+\[
+ m^2(1-2\gamma)\le d-R+1+\frac mR(R-\gamma m)^2
+ \le d-R+1+\frac mR\le d+m .
+\]
+This is \eqref{eq:robust}. At \(\eps=0\), \(R=1\) and the rounding term is exactly \(m\).
 \end{proof}
 
 \section{Signed triangles and the spectral bound}\label{sec:trace}
 
-The edge count controls the quadratic form on indicator vectors.
-To reach every eigenvector we apply that count to several different
-sets, each obtained by removing one point and inverting about it.
-Keeping track of this one missing point will absorb the lower-order
-term in \eqref{eq:robust}.
+To control arbitrary eigenvectors we count edges after removing one
+point and inverting about it. The loss of that point absorbs the
+lower-order term in \eqref{eq:robust}.
 
 \begin{lem}\label{lem:sum}
 Let \(1\le C\le\sqrt{3/2}\) and \(V\subseteq\F\) have size \(m\)
@@ -383,8 +384,8 @@ As \(|V_a|+1=v\), Lemma~\ref{lem:sum} gives
 \end{align}
 
 On the other hand, \(b=\tr T_A^2=v(v-1)/p\le C^2\).
-Choose an eigenvalue of largest absolute value \(u\).
-The remaining eigenvalues have squared sum \(b-u^2\), so the sum
+Choose an eigenvalue \(\lambda\) of largest modulus and put \(u=|\lambda|\).
+The other eigenvalues have sum of squares \(b-u^2\), so the sum
 of their absolute cubes is at most \((b-u^2)^{3/2}\).
 If \(u\ge\alpha\), the reverse triangle inequality gives
 \[
@@ -593,9 +594,11 @@ has degree at most \(L-k\). For each \(a\in V\),
 Therefore \(E'D-ED'+D^2\) is divisible by
 \(\prod_{a\in V}(X-a)^{m-1}\). Its degree is less than \(L\),
 so it is zero. Hence \(((E+XD)/D)'=0\).
-Unless the quotient is zero, its reduced numerator and denominator each divide their own
-derivative. Their degrees are below \(p\), so the quotient is a
-constant \(c\in\F\). It follows that \((X-a)^m\mid D\) for every
+If \(E+XD=0\), put \(c=0\). Otherwise \(\deg(E+XD)\le
+\max(L-k,k+1)<p\) and \(\deg D<p\). In lowest terms each of the
+two polynomials divides its own derivative, so both are constant.
+In either case \(E=(c-X)D\) for some \(c\in\F\).
+Thus \((X-a)^m\mid D\) for every
 \(a\in V\setminus\{c\}\), forcing \(\deg D\ge L\), a contradiction.
 
 Choose a square minor \(M(Y)\) of size \(k+1\) nonzero at zero.
@@ -641,10 +644,11 @@ for \(m^2(1-2\gamma)\) and a spectral bound of \(199/200\), using
 a finite check for small primes. This draft retains the rounding
 term in \eqref{eq:rounding} and uses the loss of one point in
 Lemma~\ref{lem:sum} to obtain \(d+m\) and \(197/200\) analytically.
-The earlier AI reviews do not cover these revisions or the full-frame
-deduction in Section~\ref{sec:frame}. AI systems drafted the manuscript and supplied the
-revised arguments. The proofs and literature comparisons await
-human review.
+The original project reviews predate these changes and the full-frame
+argument in Section~\ref{sec:frame}. AI systems drafted the manuscript
+and supplied the revised arguments. A separate AI reviewer checked
+the mathematical arguments in the 14 December draft. Human review
+of the proofs and literature comparisons remains pending.
 
 \smallskip\noindent
 Theorem and lemma numbers in citations refer to the linked arXiv versions.
