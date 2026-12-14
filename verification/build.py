@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build outside the source tree. Verify a standalone source bundle if requested."""
 
 from argparse import ArgumentParser

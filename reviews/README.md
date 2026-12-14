@@ -26,4 +26,6 @@ The mathematical proof in the paper does not depend on these enumerations.
 2. Does the passage from the one-point loss after inversion to the uniform trace criterion preserve the constants at both spectral endpoints?
 3. Is the unrestricted choice of threshold in the direction lemma already covered by a more general resultant argument? Is there prior work on the signed estimate using different terminology?
 
-The literature review is a scoped search. It does not establish priority. The manuscript is a private working copy. No public release or arXiv submission is recorded.
+The literature review is a scoped search. It does not establish priority. The public working draft retains the manuscript from `v0.1.0-rc.1`. The [verification tables](../data/README.md) summarize the same finite checks. Human review remains pending.
+
+The author reserves all rights in the [review reports and records](../LICENSE).

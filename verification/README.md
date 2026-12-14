@@ -2,6 +2,8 @@
 
 Run `make check` from the root with Python 3.10 or later. The tests are deterministic, offline and use only the standard library. A failure exits with a nonzero status. The unbounded assertions rely on the paper's proofs.
 
+The checker regenerates all five [CSV tables](../data/README.md) in memory and compares them with the tracked files. A missing table or a difference of even one byte fails the check. To update the files intentionally, run `make data` and inspect `git diff -- data/`. The Python scripts, Makefile and CSV data are covered by the [MIT License](../LICENSE).
+
 | Check | Inputs | Quantity tested |
 | --- | --- | --- |
 | Trace criterion | Exact fractions | Both the printed decimal comparisons and an independent elimination of the square roots. Also checks the squared condition number 397/3. |

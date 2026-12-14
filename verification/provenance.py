@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Compare the frozen draft and optionally a read-only clone of Paleygraph1."""
 
 from argparse import ArgumentParser

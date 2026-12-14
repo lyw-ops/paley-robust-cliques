@@ -1,4 +1,10 @@
-# Manuscript history
+# Version history
+
+## 0.1.0-rc.2 · 14 December 2026
+
+- Prepared a public snapshot with [five verification tables](data/README.md) and a reproducible comparison using `make check`.
+- Documented the [MIT license for code and CSV data](LICENSE). The author reserves all rights in the paper and review reports.
+- Kept the PDF, LaTeX, bibliography and both independent AI reports byte for byte from `v0.1.0-rc.1`. The manuscript still awaits human review.
 
 ## 0.1.0-rc.1 · 14 December 2026
 
