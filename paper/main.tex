@@ -5,7 +5,7 @@
 \usepackage{amsmath,amsthm}
 \usepackage{newpxmath}
 \usepackage{microtype}
-\usepackage[a4paper,hmargin=32mm,top=29mm,bottom=29mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage[a4paper,hmargin=31mm,top=27mm,bottom=26mm,headheight=15pt,headsep=9mm]{geometry}
 \usepackage{fancyhdr,xcolor}
 \definecolor{ink}{HTML}{184B64}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
@@ -81,7 +81,7 @@ adjacent if \(\chi(x-y)=1\). For a nonempty \(A\subseteq\F\), write
 Each missing edge contributes twice to \(E(A)\). Thus the fraction of
 missing edges among distinct pairs is \(\eps m/(m-1)\) when \(m>1\).
 
-Hanson and Petridis \cite[Theorem~1.2]{HP} proved that a clique satisfies
+Hanson and Petridis \cite[Corollary~1.5]{HP} proved that a clique satisfies
 \(m(m-1)\le d\), by applying their sumset theorem to \(A+(-A)\).
 Our first result gives an explicit penalty for exceptions.
 
@@ -157,15 +157,15 @@ spectral condition number at most \(\sqrt{397/3}\).
 \end{cor}
 
 \subsection{Prior work and scope}
-Di Benedetto, Solymosi and White \cite[Theorem~1]{DSW} recovered the
+Di Benedetto, Solymosi and White \cite[Theorem~1 and Corollary~2]{DSW} recovered the
 Hanson--Petridis bound by counting directions in a Cartesian product.
 Appendix~\ref{sec:directions} gives a second proof of
 \eqref{eq:robust} for \(m^2<p\) by counting collisions in those
 directions. Cochrane, Yip and Yoo \cite[Theorem~4.3 and
 Corollary~4.6]{CYY} refine the estimates near equality under the
 containment \(A-A\subseteq H\cup\{0\}\) for a multiplicative subgroup
-\(H\). Here a positive proportion of the ordered pairs may have
-differences outside the squares.
+\(H\). For cliques they give \(m(m-1)\le d-4\) when \(p>41\).
+Our estimate allows a positive proportion of exceptional pairs.
 
 For the Paley frame, Bandeira, Fickus, Mixon and Wong
 \cite[Lemma~22]{BFMW} prove \(\delta_s<1\) up to \(s=(p+1)/2\).
@@ -176,13 +176,17 @@ Theorem~2]{AY} obtain a multiplicative improvement over the row sum
 bound for the construction at \(p\equiv3\pmod4\), where the underlying
 sign matrix is skew-symmetric.
 
+K\"ummerle and Mixon \cite{KM} construct a different family of
+\(M\times N\) matrices with \(M/N\to0\) and sparsity \(M^{2/3-o(1)}\).
+Here the frame is fixed and \(M/N=1/2\).
 The conditional results of Bandeira, Mixon and Moreira
 \cite[Theorem~2.3]{BMM} and Satake \cite[Theorem~10]{Satake} reach
 larger sparsity exponents under character sum hypotheses. Conjecture~29
 of \cite{Random} asks for uniformly bounded condition numbers at order
 \(p^{1/2+\eta}\) for some fixed \(\eta>0\). Our exponent is \(1/2\).
-The argument also leaves the localized Lov\'asz theta problem
-\cite[Conjecture~26]{Random} open.
+Kunisky \cite{Kunisky} studies spectra of prescribed localizations.
+Our small-support estimate leaves the localized Lov\'asz theta
+problem \cite[Conjecture~26]{Random} open.
 
 \paragraph{Proof strategy.}
 A single auxiliary polynomial can lose many zeros when even one
@@ -216,6 +220,9 @@ detects only the vertex with no missing neighbour.
 \end{example}
 
 \subsection{The Wronskian count}
+We use the classical vanishing sequence formula \cite[Proposition~3.1]{DP}.
+Guruswami and Kopparty \cite[Claims~18--19]{GK} use a related
+rank argument for subspace designs.
 For a polynomial space \(U\) of dimension \(R\) over \(\F\), let
 \(W_U=\det(P_j^{(i)})_{0\le i,j<R}\) for a basis \(P_0,\ldots,P_{R-1}\).
 A change of basis multiplies this polynomial by a nonzero constant.
@@ -373,8 +380,8 @@ Inversion is injective and, since \(\chi(-1)=1\),
  \chi\bigl((x-a)^{-1}-(y-a)^{-1}\bigr)
  =\chi\bigl((a-x)(x-y)(y-a)\bigr).
 \end{equation}
-The right side multiplies the signs on the three pairs of the triple
-\(a,x,y\). Triples with repeated entries contribute zero.
+This is the triple sign of the Paley two-graph \cite[pp.~19--20]{BMS}.
+Repeated vertices contribute zero.
 As \(|V_a|+1=v\), Lemma~\ref{lem:sum} gives
 \begin{align}
  |\tr T_A^3|
@@ -635,23 +642,29 @@ The right side is at least \((L-d)^2/4\). Since \(L\le m^2\),
 we obtain \(L-d\le 2\sqrt{B(m^2-B)}\).
 \end{proof}
 
-\section*{Provenance and review status}
-\small
-The polynomial constructions, the inversion argument and the trace
-method were developed by AI agents in the Paley project
-\cite{Project}. The earlier account gives \(d+2m\) as the bound
-for \(m^2(1-2\gamma)\) and a spectral bound of \(199/200\), using
-a finite check for small primes. This draft retains the rounding
-term in \eqref{eq:rounding} and uses the loss of one point in
-Lemma~\ref{lem:sum} to obtain \(d+m\) and \(197/200\) analytically.
-The original project reviews predate these changes and the full-frame
-argument in Section~\ref{sec:frame}. AI systems drafted the manuscript
-and supplied the revised arguments. A separate AI reviewer checked
-the mathematical arguments in the 14 December draft. Human review
-of the proofs and literature comparisons remains pending.
+\paragraph{Comparison with the resultant method.}
+Since \(X^p-X\) has simple roots, the degree of its gcd with
+\(H(X,u)\) is \(m^2-j(u)\). If some \(u_0\) satisfies \(j(u_0)=k+1\),
+the Sz\H{o}nyi--Weiner lemma \cite[Result~4.1]{CSW} at \(u_0\)
+bounds the left side of \eqref{eq:directions} by
+\((k+1)(p-m^2+k+1)\). This is stronger for \(m>2\).
+Proposition~\ref{prop:directions} applies to every admissible \(k\)
+without assuming that such a slope exists.
 
-\smallskip\noindent
-Theorem and lemma numbers in citations refer to the linked arXiv versions.
+\medskip
+\small\noindent\textbf{Provenance and review.}
+AI agents in the Paley project developed the polynomial and trace
+arguments \cite{Project}. That account gives \(d+2m\) and \(199/200\)
+with a finite check. AI systems drafted this paper and derived the
+revisions. Equation~\eqref{eq:rounding} and Lemma~\ref{lem:sum} give
+\(d+m\) and \(197/200\) analytically, and Section~\ref{sec:frame}
+covers the full frame. Separate AI reviewers examined the proofs and
+prior work in the 14 December draft. Human review remains pending.
+
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}%
+  \setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}}
+\renewcommand{\refname}{References\quad\normalfont\small Numbering in citations follows the linked manuscripts.}
 \bibliographystyle{abbrv}
 \bibliography{references}
 \end{document}
